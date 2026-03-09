@@ -1,0 +1,222 @@
+
+$cor-primaria: #232526;
+$cor-adicionar: #59462F;
+$cor-visualizar: #A5A6A1;
+$cor-deletar: #734636;
+
+$cor-fundo-claro: #ffffff;
+$cor-card-claro: #e9f7ff;
+$cor-texto-claro: #232526;
+
+$cor-fundo-escuro: #232526;
+$cor-card-escuro: #59462F;
+$cor-texto-escuro: #D9D26C;
+
+$cor-borda-clara: #BFAD8A;
+$cor-borda-escura: #A5A6A1;
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.titulo {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+//claro
+.claro {
+  background: $cor-fundo-claro;
+  color: $cor-texto-claro;
+
+  .card { 
+    background: $cor-card-claro; 
+    border: 1px solid $cor-borda-clara; 
+  }
+  .input-tarefa { 
+    background: white; 
+    border: 1px solid $cor-borda-clara; 
+    color: $cor-texto-claro; 
+  }
+  .modal { 
+    background: $cor-card-claro; 
+    color: $cor-texto-claro; 
+  }
+}
+//escuro
+.escuro {
+  background: $cor-fundo-escuro;
+  color: $cor-texto-escuro;
+
+  .card { 
+    background: $cor-card-escuro; 
+    border: 1px solid $cor-borda-escura; 
+  }
+  .input-tarefa { 
+    background: $cor-card-escuro; 
+    border: 1px solid $cor-borda-escura; 
+    color: $cor-texto-escuro; 
+  }
+  .modal { 
+    background: $cor-card-escuro; 
+    color: $cor-texto-escuro; 
+  }
+}
+
+
+.area-input {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 30px 0;
+}
+
+.input-tarefa {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  width: 100%;
+}
+
+
+.botao {
+  background-color: #1e293b;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 16px;
+  margin-bottom: 20px; 
+}
+
+.botao:hover {
+  opacity: 0.85;
+}
+
+.botao-tema { background: $cor-primaria; }
+.botao-adicionar { background: $cor-adicionar; }
+.botao-visualizar { background: $cor-visualizar; }
+.botao-remover { background: $cor-deletar; }
+
+//cardss
+.card {
+  width: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+}
+
+//modal
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;  
+  padding: 30px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-conteudo {
+  overflow-y: auto;
+  max-height: 50vh;
+  padding-right: 10px;
+}
+
+.modal p {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+//btn mudar tema
+.toggle {
+  width: 90px;
+  height: 45px;
+  border-radius: 50px;
+  background: #f97316; // laranja modo claro
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+  margin-bottom: 30px;
+}
+
+.toggle .icone {
+  position: absolute;
+  left: 15px;
+  font-size: 18px;
+  z-index: 2;
+  transition: 0.3s;
+}
+
+.toggle .bolinha {
+  width: 35px;
+  height: 35px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+  transform: translateX(0);
+}
+
+.toggle.ativo {
+  background: #111;
+}
+
+.toggle.ativo .bolinha {
+  transform: translateX(45px);
+}
+
+.toggle.ativo .icone {
+  left: 50px;
+}
+
+
+.container h1, .container h2 {
+  margin-bottom: 15px;
+}
